@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas</title>
+<style>
+  :root {
+    --bg: #0f2a1d;
+    --bg-deep: #081a11;
+    --red: #c8102e;
+    --gold: #e8c76a;
+    --snow: #f7f4ee;
+    --ok: #7bd88f;
+    --bad: #ff8a8a;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
+    color: var(--snow);
+    background: radial-gradient(ellipse at top, var(--bg) 0%, var(--bg-deep) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+  }
+  .snow {
+    position: fixed; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .flake {
+    position: absolute; top: -10px; color: #fff; opacity: .8;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flake { animation: none; display: none; }
+  }
+  main {
+    position: relative;
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 11vw, 3.8rem);
+    margin: 0 0 28px;
+    color: var(--gold);
+    letter-spacing: .5px;
+    direction: ltr;
+    text-shadow: 0 2px 18px rgba(232,199,106,.25);
+  }
+  .row { display: flex; gap: 8px; }
+  input {
+    flex: 1;
+    min-width: 0;
+    font-size: 1.1rem;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 2px solid rgba(247,244,238,.25);
+    background: rgba(255,255,255,.07);
+    color: var(--snow);
+    text-align: center;
+    direction: ltr;
+    letter-spacing: 2px;
+  }
+  input::placeholder { color: rgba(247,244,238,.5); letter-spacing: 0; direction: rtl; }
+  input:focus-visible, button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+  button {
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--red);
+    color: #fff;
+    cursor: pointer;
+  }
+  button:active { transform: translateY(1px); }
+  #msg {
+    min-height: 2.4em;
+    margin-top: 22px;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  #msg.bad { color: var(--bad); animation: shake .35s; }
+  #msg.ok  { color: var(--ok); }
+  @keyframes shake {
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+</style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <main>
+    <h1>Merry Christmas</h1>
+
+    <div class="row">
+      <input id="pass" type="password" inputmode="numeric" autocomplete="off"
+             placeholder="اكتب كلمة السر" aria-label="كلمة السر">
+      <button id="go" type="button">افتح</button>
+    </div>
+
+    <div id="msg" role="status" aria-live="polite"></div>
+  </main>
+
+<script>
+  var PASSWORD = "23122024";
+  var IMAGE_URL = "https://raw.githubusercontent.com/bebojacksonxd-hue/christmas/refs/heads/main/Untitled%20design.png";
+
+  var input = document.getElementById("pass");
+  var msg = document.getElementById("msg");
+  var btn = document.getElementById("go");
+
+  function check() {
+    msg.className = "";
+    // force reflow so the shake animation can replay
+    void msg.offsetWidth;
+
+    if (input.value.trim() === PASSWORD) {
+      msg.textContent = "مقبووووله";
+      msg.className = "ok";
+      setTimeout(function () {
+        window.location.href = IMAGE_URL;
+      }, 900);
+    } else {
+      msg.textContent = "مرفوووضه حاول مره تانيه";
+      msg.className = "bad";
+      input.select();
+    }
+  }
+
+  btn.addEventListener("click", check);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") check();
+  });
+
+  // light snowfall
+  var snow = document.getElementById("snow");
+  for (var i = 0; i < 30; i++) {
+    var f = document.createElement("span");
+    f.className = "flake";
+    f.textContent = "❄";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.fontSize = (10 + Math.random() * 14) + "px";
+    f.style.animationDuration = (8 + Math.random() * 10) + "s";
+    f.style.animationDelay = (-Math.random() * 15) + "s";
+    snow.appendChild(f);
+  }
+</script>
+</body>
+</html>
